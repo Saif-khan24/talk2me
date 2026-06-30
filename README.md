@@ -1,3 +1,36 @@
+Talk2Me 📱
+
+Talk2Me is a React Native mobile application that makes it easy to know who among your contacts is free to talk.
+
+Often we have some free time but don't know who to call. Talk2Me solves this by syncing your contacts, showing their current availability status, and providing quick options to connect.
+
+Features
+📱 Mobile Number Login (OTP Authentication)
+👥 Contact Synchronization
+🟢 Live Availability Status
+🔴 Away Status
+⚪ Not Using Talk2Me Status
+📞 One-Tap Calling
+💬 WhatsApp Messaging
+✉️ SMS Messaging
+👤 User Profile Management
+📝 One-Time Username Update
+💾 Local Data Persistence with AsyncStorage
+📱 Cross-platform support (Android & iOS)
+Tech Stack
+Frontend
+React Native CLI
+TypeScript
+React Navigation
+React Native Contacts
+AsyncStorage
+Planned Backend
+Spring Boot
+PostgreSQL
+Redis (Presence Tracking)
+Firebase Authentication (OTP)
+JWT Authentication
+
 This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
 
 # Getting Started

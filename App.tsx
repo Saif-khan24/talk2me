@@ -1,45 +1,37 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+import React,
+{
+ useState,
+} from 'react';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+import AppProvider from './src/app/providers/AppProvider';
 
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+import AppNavigator from './src/navigation/AppNavigator';
 
-  return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
-  );
-}
+const App = () => {
 
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
+ const [
+   isAuthenticated,
+   setIsAuthenticated,
+ ]
+ =
+ useState(false); // default false
 
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
+ return (
+  <SafeAreaProvider>
+  <AppProvider>
+    {/* <AppNavigator /> */}
+    <AppNavigator
+     isAuthenticated={
+       isAuthenticated
+     }
+     onLogin={() =>
+       setIsAuthenticated(true)
+     }
+   />
+  </AppProvider>
+  </SafeAreaProvider>
+ );
+};
 
 export default App;
